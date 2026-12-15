@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>12 Ki Taiyari — Topper Jaisi</title>
+<meta name="claude:search" content="Simple study app for MP Board Class 12 by Dev Sharma. Gmail sign-in (demo), countdown to 5 February 2027, pick Physics, Mathematics or Chemistry, then Notes, Formulas or Important Questions. Admin can add photo notes and typed questions. Dark and gold look.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#141414;--card:#1d1d1d;--line:#2e2a24;--text:#f1ece3;--mute:#9b948a;--gold:#e3ad5c;--ink:#1a1307;
+--serif:'Playfair Display',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 var(--sans)}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.25}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.hide{display:none!important}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:14px}
+.btn{background:var(--gold);color:var(--ink);border:0;border-radius:999px;padding:10px 20px;font-weight:600}
+.btn.g{background:transparent;color:var(--text);border:1px solid var(--line)}
+.btn.s{padding:6px 14px;font-size:13px}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+input,select,textarea{width:100%;background:#121212;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{min-height:100px;resize:vertical}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top h1{font-size:22px}.top small{color:var(--mute)}
+.cd{display:flex;gap:8px;margin-top:10px}
+.cd div{flex:1;background:#121212;border:1px solid var(--line);border-radius:12px;padding:8px 2px;text-align:center}
+.cd b{display:block;font:700 26px var(--serif);color:var(--gold)}.cd span{font-size:11px;color:var(--mute)}
+.mute{color:var(--mute);font-size:13px}
+.stack{display:grid;gap:10px;margin-top:12px}
+.pick{display:flex;justify-content:space-between;align-items:center;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--c,var(--gold));border-radius:16px;padding:18px}
+.pick b{font:600 20px var(--serif)}.pick span{color:var(--mute);font-size:13px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.three .btn{border-radius:14px;padding:12px 6px;font-size:14px}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:10px;background:#181818}
+.item h3{font-size:17px}
+.item p{margin:6px 0 0;white-space:pre-line;font:15px/1.65 var(--serif);color:#d8d2c7}
+.item img{display:block;width:100%;border-radius:10px;margin-top:10px;border:1px solid var(--line)}
+.ok{color:#6fc08a;font-size:13px;min-height:18px;margin-top:8px}.err{color:#ef8a7a;font-size:13px;min-height:18px;margin-top:8px}
+#login{min-height:100vh;display:grid;place-items:center;padding:20px}
+#login .card{width:100%;max-width:400px;text-align:center;padding:30px 22px}
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#222;border:0;border-radius:999px;padding:12px;font-weight:600;margin-top:18px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.msgs{height:320px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:10px;background:#121212;border:1px solid var(--line);border-radius:12px}
+.msg{max-width:85%;background:#242424;border-radius:12px;padding:8px 12px;align-self:flex-start;word-break:break-word}.msg.me{align-self:flex-end;background:#3a2c14}.msg b{font-size:12px;color:var(--gold)}
+.chat-in{display:flex;gap:8px;margin-top:10px}.pill{display:inline-block;font-size:11px;background:var(--gold);color:var(--ink);border-radius:99px;padding:1px 10px;font-weight:600}
+.news{border-left:4px solid var(--gold)}
+.bar{height:8px;background:#121212;border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--gold)}
+.chk{display:flex;gap:10px;align-items:center;color:var(--text);margin:8px 0;font-size:14px}.chk input{width:auto}
+</style>
+</head>
+<body>
+<div id="login"><div class="card">
+ <div style="font-size:40px">📘</div>
+ <h1 style="font-size:30px;margin:8px 0 4px">12 Ki Taiyari</h1>
+ <div class="mute">Topper jaisi taiyari, by Dev Sharma</div>
+ <button class="gbtn" id="gsign" type="button">Gmail se login karo</button>
+ <div id="emailBox" class="hide">
+  <label for="em" style="text-align:left">Apna Gmail likho</label>
+  <input id="em" type="email" placeholder="naam@gmail.com" autocomplete="email">
+  <button class="btn" id="go" type="button" style="width:100%;margin-top:12px">Aage badho</button>
+ </div>
+ <div class="err" id="lerr" role="alert"></div>
+ <div class="mute">Demo login hai. Asli Google login ke liye Firebase jodna hoga.</div>
+</div></div>
+
+<div id="app" class="hide"><div class="wrap">
+ <div class="top">
+  <div><h1>12 Ki Taiyari — Topper Jaisi</h1><small>By Dev Sharma · MP Board Class 12</small></div>
+  <div style="display:flex;gap:6px"><button class="btn g s" data-go="admin" type="button">Admin</button></div>
+ </div>
+ <div class="card" style="margin-top:12px"><div class="mute">Board exam 5 February 2027 mein</div>
+  <div class="cd"><div><b id="d">0</b><span>din</span></div><div><b id="h">0</b><span>ghante</span></div><div><b id="m">0</b><span>minute</span></div><div><b id="s">0</b><span>second</span></div></div>
+ </div>
+ <div id="main"></div>
+</div></div>
+
+<script>
+const SUBJ=['Physics','Mathematics','Chemistry'],CATS=['Notes','Formulas','Important Questions'];
+const COL={Physics:'#e3ad5c',Mathematics:'#8f7be0',Chemistry:'#6fc08a'};
+const CH={Physics:['Electric Charges and Fields','Electrostatic Potential and Capacitance','Current Electricity','Moving Charges and Magnetism','Magnetism and Matter','Electromagnetic Induction','Alternating Current','Electromagnetic Waves','Ray Optics','Wave Optics','Dual Nature of Matter','Atoms and Nuclei','Semiconductor Electronics'],Mathematics:['Relations and Functions','Inverse Trigonometric Functions','Matrices','Determinants','Continuity and Differentiability','Applications of Derivatives','Integrals','Applications of Integrals','Differential Equations','Vector Algebra','Three Dimensional Geometry','Linear Programming','Probability'],Chemistry:['Solutions','Electrochemistry','Chemical Kinetics','d and f Block Elements','Coordination Compounds','Haloalkanes and Haloarenes','Alcohols, Phenols and Ethers','Aldehydes, Ketones and Acids','Amines','Biomolecules']};
+const prog=()=>load('t5_prog_'+(load('t3_user','')||''),{});
+const pct=s=>{const p=prog();return Math.round(CH[s].filter((c,i)=>p[s+'|'+i]).length*100/CH[s].length)};
+const tot=()=>Math.round(SUBJ.reduce((a,s)=>a+pct(s),0)/SUBJ.length);
+const BASE=[
+['Physics','Notes','Electrostatics ke main idea','Coulomb ka niyam: bal charges ke guna ke seedhe aur doori ke varg ke ulte anupaat mein hota hai.\nGauss ka niyam: band satah se flux = Q/ε₀.'],
+['Physics','Formulas','Current aur Optics','V = IR\nP = VI = I²R\n1/v − 1/u = 1/f'],
+['Physics','Important Questions','Board mein aane wale','1. Gauss ka niyam likhkar ek tar se electric field nikaalo.\n2. Wheatstone bridge ka siddhant likho.'],
+['Mathematics','Formulas','Calculus','∫xⁿ dx = xⁿ⁺¹/(n+1) + C\nd/dx (sin x) = cos x'],
+['Mathematics','Important Questions','Board mein aane wale','1. ∫ dx/(a²−x²) ka maan nikaalo.\n2. Do rekhaon ke beech nyoontam doori nikaalo.'],
+['Chemistry','Formulas','Physical Chemistry','ΔTf = Kf × m\nπ = CRT\nE = E° − (0.059/n) log Q'],
+['Chemistry','Important Questions','Board mein aane wale','1. Nernst equation likhkar Daniell cell ka EMF nikaalo.\n2. Aldol aur Cannizzaro reaction mein antar likho.']
+].map((x,i)=>({id:'b'+i,s:x[0],c:x[1],t:x[2],b:x[3],img:[]}));
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function load(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}
+function shrink(file){return new Promise(res=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1000/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const d=c.toDataURL('image/jpeg',.65);c.toBlob(b=>res({d,b}),'image/jpeg',.65)};im.onerror=()=>res(null);im.src=r.result};r.onerror=()=>res(null);r.readAsDataURL(file)})}
+let DB=null,AS=null,UID=null,extra=load('t4_extra',[]),reqs=load('t4_reqs',[]),news=load('t4_news',[]),msgs=load('t4_msgs',[]),code=load('t4_code','TOPPER'),prem=load('t4_prem',false),isAdmin=false,pend=[],st={p:'home'};
+const me=()=>load('t3_user','')||'';
+const who=()=>(load('t3_info',{}).n||me().split('@')[0]||'Student');
+const all=()=>BASE.concat(extra);
+const fresh=()=>news.filter(n=>Date.now()-n.at<864e5);
+const live=()=>DB?'Live: sabke saath shared':'Demo: abhi sirf aapke browser mein dikhega';
+const ago=t=>{const h=Math.floor((Date.now()-t)/36e5);return h<1?'abhi':h+' ghante pehle'};
+const rd=a=>{if(a.includes(st.p)&&!(document.activeElement&&document.activeElement.matches('input,textarea,select')))draw()};
+async function initDB(){try{if(!window.claude)return;DB=await claude.use('db');AS=await claude.use('assets');const U=await claude.use('user');if(U)UID=await U.id();if(!DB)return;
+ const sub=(c,f)=>DB.collection(c).orderBy('at','desc').limit(100).onSnapshot(s=>f(s.docs.map(d=>({...d.data(),id:d.id}))),()=>{});
+ sub('material',a=>{extra=a;rd(['list','sub','prem','admin'])});
+ sub('news',a=>{news=a;rd(['news','home','admin'])});
+ sub('chat',a=>{msgs=a.reverse();if(st.p==='chat')drawMsgs()});
+ DB.collection('requests').onSnapshot(s=>{reqs=s.docs.flatMap(d=>d.data().items||[]).sort((a,b)=>b.at-a.at);rd(['admin'])},()=>{});
+ DB.doc('settings/premium').onSnapshot(s=>{if(s.exists)code=s.data().code},()=>{});
+ if(st.p==='chat')draw()}catch(e){}}
+function enter(){$('login').classList.add('hide');$('app').classList.remove('hide');draw();tick();setInterval(tick,1000);initDB()}
+$('gsign').onclick=()=>$('emailBox').classList.remove('hide');
+$('go').onclick=()=>{const e=$('em').value.trim().toLowerCase();
+ if(!/^[^\s@]+@gmail\.com$/.test(e)){$('lerr').textContent='Sahi Gmail daalo, jaise naam@gmail.com';return}
+ save('t3_user',e);enter()};
+
+function tick(){if(!$('d'))return;const t=new Date(2027,1,5)-new Date();const v=t>0?[Math.floor(t/864e5),Math.floor(t/36e5)%24,Math.floor(t/6e4)%60,Math.floor(t/1e3)%60]:[0,0,0,0];
+ ['d','h','m','s'].forEach((k,i)=>$(k).textContent=v[i])}
+const back=(to,v)=>`<button class="btn g s" data-go="${to}" data-v="${v||''}" type="button">← Peeche</button>`;
+const sel=(id,a)=>`<select id="${id}">${a.map(s=>`<option>${s}</option>`).join('')}</select>`;
+const matItem=x=>`<article class="item"><h3>${esc(x.t)}</h3>${x.b?`<p>${esc(x.b)}</p>`:''}${(x.img||[]).map(i=>`<img src="${esc(i)}" alt="${esc(x.t)}">`).join('')}</article>`;
+function draw(){const m=$('main'),p=st.p,F=fresh();let h='';
+ if(p==='home'){
+  h=(F.length?`<div class="card news"><span class="pill">Aaj ki khabar</span><h3 style="margin-top:8px">${esc(F[0].t)}</h3><p class="mute" style="margin:4px 0 0">${esc(F[0].b||'')}</p></div>`:'')+
+  `<div class="card"><b>Meri taiyari: ${tot()}% poori</b><div class="bar"><i style="width:${tot()}%"></i></div></div><h2 style="margin-top:22px">Subject chuno</h2><div class="stack">${SUBJ.map(s=>`<button class="pick" style="--c:${COL[s]}" data-go="sub" data-v="${s}" type="button"><b>${s}</b><span>${pct(s)}% poora →</span></button>`).join('')}</div>
+  <div class="three"><button class="btn g" data-go="news" type="button">Khabar${F.length?' ('+F.length+')':''}</button><button class="btn g" data-go="chat" type="button">Chat</button><button class="btn" data-go="prem" type="button">⭐ Premium</button></div>
+  <div class="three"><button class="btn g" data-go="doubt" type="button">Doubt</button><button class="btn g" data-go="plan" type="button">Study plan</button><button class="btn g" data-go="info" type="button">Meri info</button></div>`;
+ }else if(p==='sub'){
+  h=`<div class="card">${back('home')}<h2 style="margin-top:12px;color:${COL[st.s]}">${st.s}</h2><div class="stack">${CATS.map(c=>`<button class="pick" style="--c:${COL[st.s]}" data-go="list" data-v="${c}" type="button"><b>${c}</b><span>${all().filter(x=>x.s===st.s&&x.c===c&&!x.prem).length} items</span></button>`).join('')}</div><h3 style="margin-top:22px;font-size:18px">Chapters: ${pct(st.s)}% poora</h3><div class="bar"><i style="width:${pct(st.s)}%"></i></div>${CH[st.s].map((c,i)=>`<label class="chk"><input type="checkbox" data-ch="${st.s}|${i}" ${prog()[st.s+'|'+i]?'checked':''}> ${esc(c)}</label>`).join('')}</div>`;
+ }else if(p==='list'){
+  const L=all().filter(x=>x.s===st.s&&x.c===st.c&&!x.prem);
+  h=`<div class="card">${back('sub',st.s)}<h2 style="margin-top:12px">${st.s} · ${st.c}</h2>${L.length?L.map(matItem).join(''):'<p class="mute">Abhi kuch nahi hai. Jaldi hi material aayega.</p>'}</div>`;
+ }else if(p==='news'){
+  h=`<div class="card">${back('home')}<h2 style="margin-top:12px">Important khabar (24 ghante)</h2>${F.length?F.map(n=>`<article class="item news"><span class="mute">${ago(n.at)}</span><h3>${esc(n.t)}</h3>${n.b?`<p>${esc(n.b)}</p>`:''}</article>`).join(''):'<p class="mute">Pichle 24 ghante mein koi nayi khabar nahi.</p>'}</div>`;
+ }else if(p==='chat'){
+  h=`<div class="card">${back('home')}<h2 style="margin-top:12px">Study chat</h2><p class="mute" style="margin:2px 0 10px">${live()}. Sabhi respect se baat karo.</p>${load('t3_info',{}).n?'':'<input id="cn" placeholder="Chat ke liye apna naam likho" maxlength="30" style="margin-bottom:10px">'}<div class="msgs" id="msgs" aria-live="polite"></div><div class="chat-in"><input id="ci" placeholder="Message likho" maxlength="300"><button class="btn" id="cs" type="button">Bhejo</button></div><div class="err" id="msg" role="alert"></div></div>`;
+ }else if(p==='prem'){
+  h=`<div class="card">${back('home')}<h2 style="margin-top:12px">⭐ Premium</h2>`+(!prem?
+  `<div class="item"><h3>Premium mein kya milta hai</h3><p style="font-family:var(--sans);font-size:14px">• Priority live doubts, jinka jawab Dev dete hain\n• Extra special notes aur khaas questions\n• Fees aur timing Dev batayenge</p></div>
+  <label for="pc">Dev ne code diya hai?</label><input id="pc" placeholder="Premium code"><button class="btn" id="pu" type="button" style="margin-top:10px">Unlock karo</button>
+  <button class="btn g" id="pr" type="button" style="margin:10px 0 0 8px">Premium chahiye</button><div class="err" id="msg" role="alert"></div>`:
+  `<p class="ok">Premium active hai ✅</p><h3>Priority doubt</h3><label for="f1">Subject</label>${sel('f1',SUBJ)}<label for="f2">Doubt likho</label><textarea id="f2"></textarea><button class="btn" id="sd" data-p="1" type="button" style="margin-top:12px">Priority mein bhejo</button><div class="ok" id="msg" role="status"></div>
+  <h3 style="margin-top:20px">Extra special notes</h3>${all().filter(x=>x.prem).map(x=>`<div class="mute" style="margin-top:10px">${x.s} · ${x.c}</div>`+matItem(x)).join('')||'<p class="mute">Jaldi hi aayenge.</p>'}`)+`</div>`;
+ }else if(p==='doubt'){
+  h=`<div class="card">${back('home')}<h2 style="margin-top:12px">Doubt bhejo</h2><label for="f1">Subject</label>${sel('f1',SUBJ)}<label for="f2">Doubt likho</label><textarea id="f2" placeholder="Chapter aur question ka naam"></textarea><button class="btn" id="sd" type="button" style="margin-top:12px">Bhejo</button><div class="ok" id="msg" role="status"></div></div>`;
+ }else if(p==='plan'){
+  h=`<div class="card">${back('home')}<h2 style="margin-top:12px">Daily study plan maango</h2><label for="f1">Roz kitna padh sakte ho?</label>${sel('f1',['2 ghante','4 ghante','6 ghante','8+ ghante'])}<label for="f2">Kamzor chapters</label><textarea id="f2" placeholder="Jaise: Electrostatics, Integrals"></textarea><button class="btn" id="sp" type="button" style="margin-top:12px">Maango</button><div class="ok" id="msg" role="status"></div></div>`;
+ }else if(p==='info'){
+  const i=load('t3_info',{});
+  h=`<div class="card">${back('home')}<h2 style="margin-top:12px">Meri basic info</h2>${[['n','Naam'],['s','School'],['c','Sheher'],['t','Target percentage']].map(a=>`<label for="i_${a[0]}">${a[1]}</label><input id="i_${a[0]}" value="${esc(i[a[0]]||'')}">`).join('')}<button class="btn" id="si" type="button" style="margin-top:14px">Save karo</button><div class="ok" id="msg" role="status"></div></div>`;
+ }else if(p==='admin'){
+  h=`<div class="card">${back('home')}<h2 style="margin-top:12px">Admin panel</h2><p class="mute" style="margin:2px 0">${live()}</p>`+(!isAdmin?
+  `<label for="pin">Control panel password</label><input id="pin" type="password" inputmode="numeric"><button class="btn" id="pg" type="button" style="margin-top:12px">Kholo</button><div class="err" id="msg" role="alert"></div>`:
+  `<h3 style="margin-top:16px;font-size:18px">Students ki requests</h3>${reqs.length?[...reqs].sort((a,b)=>(b.prem?1:0)-(a.prem?1:0)).map(r=>`<div class="item">${r.prem?'<span class="pill">PRIORITY</span> ':''}<span class="mute">${esc(r.t)} · ${new Date(r.at).toLocaleString('en-IN')} · ${esc(r.by||'')}</span><p style="font:14px var(--sans)">${esc(r.b)}</p></div>`).join(''):'<p class="mute">Koi request nahi.</p>'}
+  <h3 style="margin-top:20px;font-size:18px">Khabar daalo (24 ghante dikhegi)</h3><input id="n1" placeholder="Headline"><textarea id="n2" placeholder="Detail (optional)" style="min-height:60px;margin-top:8px"></textarea><button class="btn s" id="np" type="button" style="margin-top:8px">Post karo</button>
+  ${news.map(n=>`<div class="item row"><div><b>${esc(n.t)}</b><br><span class="mute">${ago(n.at)}</span></div><button class="btn g s" data-dn="${esc(n.id||'')}" type="button">Hatao</button></div>`).join('')}
+  <h3 style="margin-top:20px;font-size:18px">Material jodo</h3><label for="a1">Subject</label>${sel('a1',SUBJ)}<label for="a2">Category</label>${sel('a2',CATS)}
+  <label for="a3">Title</label><input id="a3"><label for="a4">Typed content / Important Questions</label><textarea id="a4"></textarea>
+  <label for="a5">Photo notes</label><input id="a5" type="file" accept="image/*" multiple><div class="thumbs" id="th"></div>
+  <label style="display:flex;gap:8px;align-items:center;color:var(--text)"><input id="a6" type="checkbox" style="width:auto"> ⭐ Sirf Premium ke liye</label>
+  <button class="btn" id="aa" type="button" style="margin-top:12px">Jodo</button><div class="ok" id="msg" role="status"></div>
+  ${extra.map(x=>`<div class="item row"><div><b>${esc(x.t)}</b><br><span class="mute">${x.s} · ${x.c}${x.prem?' · Premium':''}</span></div><button class="btn g s" data-del="${esc(x.id)}" type="button">Hatao</button></div>`).join('')}
+  <h3 style="margin-top:20px;font-size:18px">Premium code</h3><input id="pcode" value="${esc(code)}"><button class="btn s" id="psv" type="button" style="margin-top:8px">Code save karo</button>
+  <p class="mute">Premium abhi demo hai. Asli payment aur lock ke liye Firebase aur Razorpay jaisa backend chahiye.</p>`)+`</div>`;
+ }
+ m.innerHTML=h;tick();bind();if(p==='chat')drawMsgs()}
+function drawMsgs(){const b=$('msgs');if(!b)return;b.innerHTML=msgs.length?msgs.map(m=>`<div class="msg ${m.n===who()?'me':''}"><b>${esc(m.n)}${m.adm?' · Admin':''}</b><div>${esc(m.b)}</div></div>`).join(''):'<span class="mute">Pehla message tum bhejo.</span>';b.scrollTop=b.scrollHeight}
+function say(t,bad){const e=$('msg');if(e){e.textContent=t;e.className=bad?'err':'ok'}}
+async function addReq(t,b,p){const r={t,b,prem:!!p,by:who(),at:Date.now()};if(DB&&UID){const ref=DB.doc('requests/'+UID);let cur=[];try{const s=await ref.get();if(s.exists)cur=s.data().items||[]}catch(e){}cur.unshift(r);ref.set({items:cur.slice(0,50)}).catch(()=>{})}else{reqs.unshift(r);save('t4_reqs',reqs)}}
+async function post(c,o,k,loc){if(DB){try{await DB.collection(c).add(o)}catch(e){say('Nahi gaya: '+(e.message||'permission nahi'),1);return false}}else{o.id='l'+Date.now();loc.unshift(o);save(k,loc)}return true}
+function bind(){
+ if($('sd'))$('sd').onclick=e=>{const t=$('f2').value.trim(),pr=!!e.currentTarget.dataset.p;if(!t)return say('Pehle doubt likho.',1);addReq((pr?'PRIORITY ':'')+'Doubt · '+$('f1').value,t,pr);$('f2').value='';say('Doubt bhej diya gaya.')};
+ if($('sp'))$('sp').onclick=()=>{addReq('Study plan','Time: '+$('f1').value+'. Kamzor: '+($('f2').value.trim()||'nahi bataya'));say('Request bhej di gayi.')};
+ if($('si'))$('si').onclick=()=>{save('t3_info',{n:$('i_n').value,s:$('i_s').value,c:$('i_c').value,t:$('i_t').value});say('Save ho gaya.')};
+ if($('pg'))$('pg').onclick=()=>{if($('pin').value==='4522'){isAdmin=true;draw()}else say('Galat PIN.',1)};
+ if($('pu'))$('pu').onclick=()=>{if($('pc').value.trim().toUpperCase()===String(code).toUpperCase()){prem=true;save('t4_prem',true);draw()}else say('Galat code.',1)};
+ if($('pr'))$('pr').onclick=()=>{addReq('Premium request','Premium chahiye: '+who());say('Request Dev ko bhej di gayi.')};
+ if($('cs')){const s=async()=>{const b=$('ci').value.trim();if(!b)return;if(!load('t3_info',{}).n){const v=$('cn')&&$('cn').value.trim();if(!v)return say('Pehle apna naam likho.',1);save('t3_info',{...load('t3_info',{}),n:v})}$('ci').value='';const o={n:who(),b,at:Date.now(),adm:isAdmin};if(DB){try{await DB.collection('chat').add(o)}catch(e){say('Message nahi gaya.',1)}}else{msgs.push(o);msgs=msgs.slice(-60);save('t4_msgs',msgs);drawMsgs()}};$('cs').onclick=s;$('ci').onkeydown=e=>{if(e.key==='Enter')s()}}
+ if($('np'))$('np').onclick=async()=>{const t=$('n1').value.trim();if(!t)return say('Headline likho.',1);if(await post('news',{t,b:$('n2').value.trim(),at:Date.now()},'t4_news',news)){draw();say('Khabar post ho gayi.')}};
+ if($('psv'))$('psv').onclick=()=>{code=$('pcode').value.trim()||'TOPPER';save('t4_code',code);if(DB)DB.doc('settings/premium').set({code}).catch(()=>{});say('Code save ho gaya.')};
+ if($('a5'))$('a5').onchange=async e=>{pend=[];for(const f of e.target.files){const r=await shrink(f);if(r)pend.push(r)}$('th').innerHTML=pend.map(i=>`<img src="${i.d}" alt="">`).join('')};
+ if($('aa'))$('aa').onclick=async()=>{const t=$('a3').value.trim(),b=$('a4').value.trim();
+  if(!t||(!b&&!pend.length))return say('Title aur content ya photo daalo.',1);
+  const img=[];for(const i of pend){let u=i.d;if(AS){try{u=(await AS.upload(i.b)).url}catch(e){}}img.push(u)}
+  const it={s:$('a1').value,c:$('a2').value,t,b,prem:$('a6').checked,img,at:Date.now()};
+  if(await post('material',it,'t4_extra',extra)){pend=[];draw();say('Jod diya gaya.')}};
+}
+$('main').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.del){if(DB)DB.collection('material').doc(b.dataset.del).delete().catch(()=>{});else{extra=extra.filter(x=>x.id!==b.dataset.del);save('t4_extra',extra)}draw();return}
+ if(b.dataset.dn!==undefined){if(DB)DB.collection('news').doc(b.dataset.dn).delete().catch(()=>{});else{news=news.filter(x=>x.id!==b.dataset.dn);save('t4_news',news)}draw();return}
+ const g=b.dataset.go;if(!g)return;const v=b.dataset.v;
+ if(g==='sub'){st={p:'sub',s:v||st.s}}else if(g==='list'){st={p:'list',s:st.s,c:v}}else st={p:g};
+ draw();window.scrollTo(0,0)};
+$('main').onchange=e=>{const k=e.target.dataset&&e.target.dataset.ch;if(!k)return;const p=prog();p[k]=e.target.checked;save('t5_prog_'+(load('t3_user','')||''),p);const y=window.scrollY;draw();window.scrollTo(0,y)};
+document.querySelector('.top').onclick=e=>{const b=e.target.closest('[data-go]');if(b){st={p:b.dataset.go};draw()}};
+enter();
+</script>
+</body>
+</html>
